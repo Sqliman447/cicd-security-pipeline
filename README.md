@@ -46,3 +46,16 @@ A small FastAPI app with a GitHub Actions pipeline that checks security on every
 
 ### All checks passing after the fix
 ![All green](docs/all-green.png)
+
+## Proof
+### Gitleaks catches a fake secret
+![Gitleaks failure](docs/gitleaks.png)
+
+### Trivy catches a vulnerable package
+![dependency-scan  failed](docs/trivy-deps.png)
+
+### Real finding in the Docker image
+![image-scan failed](docs/trivy-image.png)
+
+### All checks passing after the fix
+![All green](docs/all-green.png)
