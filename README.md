@@ -19,7 +19,6 @@ A small FastAPI app with a GitHub Actions pipeline that checks security on every
 - Only HIGH and CRITICAL flaws fail the build.
 - The image scan ignores flaws with no available fix.
 - Scans run after code is pushed, so a leaked secret must still be rotated.
-- A failed check does not block merging unless branch protection is enabled.
 
 ## Proof
 ### Gitleaks catches a fake secret
@@ -33,3 +32,6 @@ A small FastAPI app with a GitHub Actions pipeline that checks security on every
 
 ### All checks passing after the fix
 ![All green](docs/all-green.png)
+
+## Branch protection
+A ruleset on main requires all four checks to pass before a pull request can be merged.
