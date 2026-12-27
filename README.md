@@ -20,3 +20,16 @@ A small FastAPI app with a GitHub Actions pipeline that checks security on every
 - The image scan ignores flaws with no available fix.
 - Scans run after code is pushed, so a leaked secret must still be rotated.
 - A failed check does not block merging unless branch protection is enabled.
+
+## Proof
+### Gitleaks catches a fake secret
+![Gitleaks failure](docs/gitleaks.png)
+
+### Trivy catches a vulnerable package
+![Dependency scan](docs/trivy-deps.png)
+
+### Real finding in the Docker image
+![Image scan](docs/trivy-image.png)
+
+### All checks passing after the fix
+![All green](docs/all-green.png)
